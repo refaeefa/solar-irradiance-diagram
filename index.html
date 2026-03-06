@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكونات الإشعاع الشمسي - GHI | DNI | DHI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0f1e;
+    font-family: 'Cairo', sans-serif;
+    color: #e8eaf6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .page-title h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffd700;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .page-title p {
+    font-size: 15px;
+    color: #90a4ae;
+  }
+
+  /* ===== MAIN DIAGRAM ===== */
+  .diagram-wrapper {
+    width: 100%;
+    max-width: 960px;
+    background: #0d1b2a;
+    border-radius: 20px;
+    border: 1px solid #1e3a5f;
+    padding: 20px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .scene-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== CARDS ===== */
+  .cards-row {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 960px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    flex: 1;
+    min-width: 260px;
+    border-radius: 16px;
+    padding: 20px 22px;
+    border: 1.5px solid;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card-ghi { background: #0d1f12; border-color: #2e7d32; }
+  .card-ghi::before { background: linear-gradient(90deg, #4caf50, #8bc34a); }
+
+  .card-dni { background: #1a1200; border-color: #f57f17; }
+  .card-dni::before { background: linear-gradient(90deg, #ff9800, #ffd700); }
+
+  .card-dhi { background: #0a1929; border-color: #1565c0; }
+  .card-dhi::before { background: linear-gradient(90deg, #2196f3, #00bcd4); }
+
+  .card-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .card-ghi .card-label { color: #66bb6a; }
+  .card-dni .card-label { color: #ffa726; }
+  .card-dhi .card-label { color: #42a5f5; }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #b0bec5;
+    margin-bottom: 12px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .card-ghi .card-tag { background: #1b5e20; color: #a5d6a7; }
+  .card-dni .card-tag { background: #e65100; color: #ffcc80; }
+  .card-dhi .card-tag { background: #0d47a1; color: #90caf9; }
+
+  .card-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 10px;
+  }
+  .card-ghi .card-value { color: #69f0ae; }
+  .card-dni .card-value { color: #ffd740; }
+  .card-dhi .card-value { color: #40c4ff; }
+
+  /* ===== EQUATION BOX ===== */
+  .equation-box {
+    width: 100%;
+    max-width: 960px;
+    background: linear-gradient(135deg, #0d1b2a 0%, #0a1929 100%);
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .equation-title {
+    font-size: 16px;
+    color: #90a4ae;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .equation-main {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+    direction: ltr;
+    letter-spacing: 1px;
+  }
+  .eq-ghi { color: #69f0ae; }
+  .eq-op { color: #ffffff; }
+  .eq-dni { color: #ffd740; }
+  .eq-cos { color: #ce93d8; }
+  .eq-theta { color: #ce93d8; }
+  .eq-dhi { color: #40c4ff; }
+
+  .equation-parts {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .eq-part {
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 12px;
+    min-width: 160px;
+  }
+  .eq-part-ghi { background: #0d2818; border: 1px solid #2e7d32; }
+  .eq-part-dni { background: #1a1200; border: 1px solid #f57f17; }
+  .eq-part-dhi { background: #0a1929; border: 1px solid #1565c0; }
+
+  .eq-part-symbol {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .eq-part-ghi .eq-part-symbol { color: #69f0ae; }
+  .eq-part-dni .eq-part-symbol { color: #ffd740; }
+  .eq-part-dhi .eq-part-symbol { color: #40c4ff; }
+
+  .eq-part-desc {
+    font-size: 12px;
+    color: #90a4ae;
+  }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-box {
+    width: 100%;
+    max-width: 960px;
+    background: #0d1b2a;
+    border-radius: 20px;
+    border: 1px solid #1e3a5f;
+    padding: 24px;
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .compare-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th {
+    padding: 12px 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 13px;
+    border-bottom: 2px solid #1e3a5f;
+  }
+  th:first-child { text-align: right; color: #90a4ae; }
+  th.th-ghi { color: #69f0ae; }
+  th.th-dni { color: #ffd740; }
+  th.th-dhi { color: #40c4ff; }
+
+  td {
+    padding: 11px 16px;
+    text-align: center;
+    border-bottom: 1px solid #0d2035;
+    color: #cfd8dc;
+    line-height: 1.6;
+  }
+  td:first-child { text-align: right; color: #90a4ae; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #0a1929; }
+
+  /* ===== SAUDI CONTEXT ===== */
+  .saudi-box {
+    width: 100%;
+    max-width: 960px;
+    background: #0d1b2a;
+    border-radius: 20px;
+    border: 1px solid #1e3a5f;
+    padding: 24px;
+    margin-bottom: 24px;
+  }
+  .saudi-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .saudi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .saudi-city {
+    background: #0a1929;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #1e3a5f;
+    text-align: center;
+  }
+  .saudi-city-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+  .saudi-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .saudi-stat-label { color: #90a4ae; }
+  .saudi-stat-value { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  .v-ghi { color: #69f0ae; }
+  .v-dni { color: #ffd740; }
+  .v-dhi { color: #40c4ff; }
+  .v-kd  { color: #ce93d8; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    color: #546e7a;
+    font-size: 13px;
+    margin-top: 8px;
+    padding-bottom: 20px;
+  }
+  .footer span { color: #ffd700; font-weight: 700; }
+
+  @media (max-width: 600px) {
+    .saudi-grid { grid-template-columns: 1fr; }
+    .cards-row { flex-direction: column; }
+    .equation-main { font-size: 18px; }
+    .page-title h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TITLE -->
+<div class="page-title">
+  <h1>مكونات الإشعاع الشمسي</h1>
+  <p>الدورة التدريبية AS-SOL-INTERMEDIATE-102 | اليوم الثاني</p>
+</div>
+
+<!-- MAIN SCENE DIAGRAM -->
+<div class="diagram-wrapper">
+  <svg class="scene-svg" viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Sky gradient -->
+      <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#0a1929;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#1a3a5c;stop-opacity:1" />
+      </linearGradient>
+      <!-- Ground gradient -->
+      <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#1b2a1b;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#0d1a0d;stop-opacity:1" />
+      </linearGradient>
+      <!-- Sun glow -->
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#fff7e0;stop-opacity:1" />
+        <stop offset="40%" style="stop-color:#ffd700;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#ff8f00;stop-opacity:0" />
+      </radialGradient>
+      <!-- Cloud gradient -->
+      <radialGradient id="cloudGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" style="stop-color:#b0bec5;stop-opacity:0.9" />
+        <stop offset="100%" style="stop-color:#607d8b;stop-opacity:0.6" />
+      </radialGradient>
+      <!-- Arrow markers -->
+      <marker id="arrowGHI" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#69f0ae"/>
+      </marker>
+      <marker id="arrowDNI" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#ffd740"/>
+      </marker>
+      <marker id="arrowDHI" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#40c4ff"/>
+      </marker>
+      <marker id="arrowAtm" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+        <polygon points="0 0, 8 3, 0 6" fill="#ce93d8" opacity="0.7"/>
+      </marker>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Background: Sky -->
+    <rect width="920" height="420" fill="url(#skyGrad)" rx="16"/>
+
+    <!-- Ground -->
+    <rect x="0" y="340" width="920" height="80" fill="url(#groundGrad)" rx="0"/>
+    <line x1="0" y1="340" x2="920" y2="340" stroke="#2e7d32" stroke-width="2" opacity="0.6"/>
+
+    <!-- Atmosphere layer (subtle) -->
+    <ellipse cx="460" cy="140" rx="420" ry="80" fill="#1565c0" opacity="0.08"/>
+    <text x="820" y="110" font-family="Cairo,sans-serif" font-size="12" fill="#42a5f5" opacity="0.7" text-anchor="middle">الغلاف الجوي</text>
+    <line x1="720" y1="112" x2="780" y2="112" stroke="#42a5f5" stroke-width="1" opacity="0.4" stroke-dasharray="4,3"/>
+
+    <!-- ===== SUN ===== -->
+    <circle cx="130" cy="65" r="45" fill="url(#sunGlow)" filter="url(#glow)" opacity="0.95"/>
+    <circle cx="130" cy="65" r="30" fill="#ffd700"/>
+    <circle cx="130" cy="65" r="22" fill="#fff8e1"/>
+    <!-- Sun rays -->
+    <g stroke="#ffd700" stroke-width="2.5" opacity="0.7">
+      <line x1="130" y1="20" x2="130" y2="10"/>
+      <line x1="130" y1="110" x2="130" y2="120"/>
+      <line x1="85" y1="65" x2="75" y2="65"/>
+      <line x1="175" y1="65" x2="185" y2="65"/>
+      <line x1="98" y1="33" x2="91" y2="26"/>
+      <line x1="162" y1="97" x2="169" y2="104"/>
+      <line x1="162" y1="33" x2="169" y2="26"/>
+      <line x1="98" y1="97" x2="91" y2="104"/>
+    </g>
+    <text x="130" y="130" font-family="Cairo,sans-serif" font-size="13" fill="#ffd700" text-anchor="middle" font-weight="700">الشمس</text>
+
+    <!-- ===== CLOUDS (for DHI scattering) ===== -->
+    <!-- Cloud 1 -->
+    <g opacity="0.75">
+      <ellipse cx="420" cy="105" rx="55" ry="22" fill="url(#cloudGrad)"/>
+      <ellipse cx="445" cy="95" rx="35" ry="20" fill="#90a4ae" opacity="0.8"/>
+      <ellipse cx="400" cy="100" rx="30" ry="16" fill="#b0bec5" opacity="0.7"/>
+    </g>
+    <!-- Cloud 2 (smaller) -->
+    <g opacity="0.5">
+      <ellipse cx="650" cy="90" rx="40" ry="16" fill="#607d8b"/>
+      <ellipse cx="668" cy="82" rx="25" ry="14" fill="#78909c" opacity="0.8"/>
+    </g>
+
+    <!-- ===== DNI ARROW (Direct from sun to panel, angled) ===== -->
+    <!-- Main DNI beam line -->
+    <line x1="175" y1="88" x2="535" y2="310"
+          stroke="#ffd740" stroke-width="4" stroke-dasharray="0"
+          marker-end="url(#arrowDNI)" filter="url(#glow)" opacity="0.95"/>
+    <!-- DNI label -->
+    <rect x="270" y="165" width="130" height="46" rx="10" fill="#1a1200" stroke="#f57f17" stroke-width="1.5" opacity="0.95"/>
+    <text x="335" y="183" font-family="JetBrains Mono,monospace" font-size="15" fill="#ffd740" text-anchor="middle" font-weight="700">DNI</text>
+    <text x="335" y="201" font-family="Cairo,sans-serif" font-size="11" fill="#ffcc80" text-anchor="middle">إشعاع مباشر عمودي</text>
+
+    <!-- ===== DHI ARROWS (Scattered from sky/clouds) ===== -->
+    <!-- Multiple diffuse arrows from different sky directions -->
+    <line x1="390" y1="125" x2="500" y2="320"
+          stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="8,5"
+          marker-end="url(#arrowDHI)" opacity="0.85"/>
+    <line x1="480" y1="108" x2="520" y2="315"
+          stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="8,5"
+          marker-end="url(#arrowDHI)" opacity="0.75"/>
+    <line x1="560" y1="115" x2="545" y2="315"
+          stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="8,5"
+          marker-end="url(#arrowDHI)" opacity="0.65"/>
+    <line x1="630" y1="100" x2="565" y2="315"
+          stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="8,5"
+          marker-end="url(#arrowDHI)" opacity="0.55"/>
+    <!-- DHI label -->
+    <rect x="600" y="145" width="130" height="46" rx="10" fill="#0a1929" stroke="#1565c0" stroke-width="1.5" opacity="0.95"/>
+    <text x="665" y="163" font-family="JetBrains Mono,monospace" font-size="15" fill="#40c4ff" text-anchor="middle" font-weight="700">DHI</text>
+    <text x="665" y="181" font-family="Cairo,sans-serif" font-size="11" fill="#90caf9" text-anchor="middle">إشعاع منتشر من السماء</text>
+
+    <!-- ===== GHI ARROW (Vertical downward on horizontal surface) ===== -->
+    <line x1="760" y1="80" x2="760" y2="325"
+          stroke="#69f0ae" stroke-width="4"
+          marker-end="url(#arrowGHI)" filter="url(#glow)" opacity="0.95"/>
+    <!-- GHI label -->
+    <rect x="770" y="170" width="130" height="46" rx="10" fill="#0d2818" stroke="#2e7d32" stroke-width="1.5" opacity="0.95"/>
+    <text x="835" y="188" font-family="JetBrains Mono,monospace" font-size="15" fill="#69f0ae" text-anchor="middle" font-weight="700">GHI</text>
+    <text x="835" y="206" font-family="Cairo,sans-serif" font-size="11" fill="#a5d6a7" text-anchor="middle">إجمالي الإشعاع الأفقي</text>
+
+    <!-- ===== HORIZONTAL SURFACE (for GHI) ===== -->
+    <rect x="700" y="328" width="130" height="10" rx="3" fill="#2e7d32" opacity="0.8"/>
+    <text x="765" y="355" font-family="Cairo,sans-serif" font-size="11" fill="#a5d6a7" text-anchor="middle">سطح أفقي</text>
+
+    <!-- ===== SOLAR PANEL (for DNI/DHI) ===== -->
+    <!-- Panel base -->
+    <line x1="500" y1="340" x2="560" y2="340" stroke="#546e7a" stroke-width="3"/>
+    <line x1="530" y1="310" x2="530" y2="340" stroke="#546e7a" stroke-width="3"/>
+    <!-- Panel surface (tilted ~25°) -->
+    <polygon points="490,318 575,305 580,320 495,333" fill="#1565c0" opacity="0.9" stroke="#42a5f5" stroke-width="1.5"/>
+    <!-- Panel grid lines -->
+    <line x1="510" y1="315" x2="514" y2="330" stroke="#42a5f5" stroke-width="0.8" opacity="0.5"/>
+    <line x1="530" y1="312" x2="534" y2="327" stroke="#42a5f5" stroke-width="0.8" opacity="0.5"/>
+    <line x1="550" y1="309" x2="554" y2="324" stroke="#42a5f5" stroke-width="0.8" opacity="0.5"/>
+    <line x1="493" y1="322" x2="578" y2="309" stroke="#42a5f5" stroke-width="0.8" opacity="0.4"/>
+    <text x="535" y="358" font-family="Cairo,sans-serif" font-size="11" fill="#90caf9" text-anchor="middle">لوح شمسي (25°)</text>
+
+    <!-- ===== ZENITH ANGLE INDICATOR ===== -->
+    <!-- Vertical reference line at panel -->
+    <line x1="530" y1="250" x2="530" y2="310" stroke="#ce93d8" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.7"/>
+    <!-- Angle arc -->
+    <path d="M 530 290 A 20 20 0 0 0 514 278" stroke="#ce93d8" stroke-width="2" fill="none" opacity="0.8"/>
+    <!-- Theta label -->
+    <text x="545" y="278" font-family="JetBrains Mono,monospace" font-size="13" fill="#ce93d8" font-weight="700">θz</text>
+    <text x="545" y="292" font-family="Cairo,sans-serif" font-size="10" fill="#ce93d8" opacity="0.8">زاوية الزينث</text>
+
+    <!-- ===== SCATTERING PARTICLES (atmosphere) ===== -->
+    <circle cx="350" cy="130" r="3" fill="#42a5f5" opacity="0.6"/>
+    <circle cx="380" cy="118" r="2" fill="#42a5f5" opacity="0.5"/>
+    <circle cx="410" cy="135" r="2.5" fill="#42a5f5" opacity="0.4"/>
+    <circle cx="460" cy="122" r="2" fill="#42a5f5" opacity="0.5"/>
+    <circle cx="500" cy="130" r="3" fill="#42a5f5" opacity="0.4"/>
+    <circle cx="540" cy="118" r="2" fill="#42a5f5" opacity="0.6"/>
+    <circle cx="580" cy="128" r="2.5" fill="#42a5f5" opacity="0.4"/>
+    <circle cx="620" cy="115" r="2" fill="#42a5f5" opacity="0.5"/>
+
+    <!-- ===== LEGEND ===== -->
+    <rect x="20" y="250" width="200" height="82" rx="10" fill="#0a1929" stroke="#1e3a5f" stroke-width="1" opacity="0.9"/>
+    <text x="120" y="270" font-family="Cairo,sans-serif" font-size="13" fill="#90a4ae" text-anchor="middle" font-weight="600">مفتاح الرموز</text>
+    <!-- DNI legend -->
+    <line x1="35" y1="285" x2="70" y2="285" stroke="#ffd740" stroke-width="3"/>
+    <text x="80" y="289" font-family="Cairo,sans-serif" font-size="12" fill="#ffd740">DNI — مباشر</text>
+    <!-- DHI legend -->
+    <line x1="35" y1="305" x2="70" y2="305" stroke="#40c4ff" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <text x="80" y="309" font-family="Cairo,sans-serif" font-size="12" fill="#40c4ff">DHI — منتشر</text>
+    <!-- GHI legend -->
+    <line x1="35" y1="325" x2="70" y2="325" stroke="#69f0ae" stroke-width="3"/>
+    <text x="80" y="329" font-family="Cairo,sans-serif" font-size="12" fill="#69f0ae">GHI — إجمالي</text>
+
+    <!-- ===== EQUATION OVERLAY ===== -->
+    <rect x="20" y="345" width="440" height="38" rx="10" fill="#0d1b2a" stroke="#ffd700" stroke-width="1.5" opacity="0.95"/>
+    <text x="240" y="358" font-family="JetBrains Mono,monospace" font-size="13" fill="#ffffff" text-anchor="middle" direction="ltr">
+      <tspan fill="#69f0ae">GHI</tspan>
+      <tspan fill="#ffffff"> = </tspan>
+      <tspan fill="#ffd740">DNI</tspan>
+      <tspan fill="#ffffff"> × </tspan>
+      <tspan fill="#ce93d8">cos(θz)</tspan>
+      <tspan fill="#ffffff"> + </tspan>
+      <tspan fill="#40c4ff">DHI</tspan>
+    </text>
+    <text x="240" y="376" font-family="Cairo,sans-serif" font-size="11" fill="#90a4ae" text-anchor="middle">المعادلة الأساسية للإشعاع الشمسي</text>
+
+  </svg>
+</div>
+
+<!-- CARDS -->
+<div class="cards-row">
+
+  <div class="card card-ghi">
+    <div class="card-label">GHI</div>
+    <div class="card-name">الإشعاع الكلي الأفقي</div>
+    <div class="card-desc">
+      إجمالي الإشعاع الساقط على سطح <strong>أفقي</strong>. يشمل المكوّن المباشر والمنتشر معاً. هو المؤشر الرئيسي لتقييم أي موقع شمسي.
+    </div>
+    <div class="card-tag">الألواح الثابتة (Fixed PV)</div>
+    <div class="card-value">الرياض: 2,216 kWh/m²/yr</div>
+  </div>
+
+  <div class="card card-dni">
+    <div class="card-label">DNI</div>
+    <div class="card-name">الإشعاع المباشر الطبيعي</div>
+    <div class="card-desc">
+      الإشعاع القادم مباشرة من قرص الشمس على سطح <strong>متعامد</strong> معها. ينعدم فور حجب الشمس بالسحب أو الغبار.
+    </div>
+    <div class="card-tag">الطاقة المركزة (CSP) + أنظمة التتبع</div>
+    <div class="card-value">الرياض: ~2,400 kWh/m²/yr</div>
+  </div>
+
+  <div class="card card-dhi">
+    <div class="card-label">DHI</div>
+    <div class="card-name">الإشعاع المنتشر الأفقي</div>
+    <div class="card-desc">
+      الإشعاع المتشتت من قبة السماء كاملة. لا يسبب ظلالاً حادة. يرتفع في الأيام الغائمة وفي المناطق الساحلية.
+    </div>
+    <div class="card-tag">نسبة Kd = DHI ÷ GHI</div>
+    <div class="card-value">الرياض: Kd ≈ 0.28 – 0.39</div>
+  </div>
+
+</div>
+
+<!-- EQUATION BOX -->
+<div class="equation-box">
+  <div class="equation-title">المعادلة الأساسية — العلاقة بين المكونات الثلاثة</div>
+  <div class="equation-main" dir="ltr">
+    <span class="eq-ghi">GHI</span>
+    <span class="eq-op"> = </span>
+    <span class="eq-dni">DNI</span>
+    <span class="eq-op"> × </span>
+    <span class="eq-cos">cos</span><span class="eq-theta">(θz)</span>
+    <span class="eq-op"> + </span>
+    <span class="eq-dhi">DHI</span>
+  </div>
+  <div class="equation-parts">
+    <div class="eq-part eq-part-ghi">
+      <div class="eq-part-symbol">GHI</div>
+      <div class="eq-part-desc">المحصلة الكلية<br>على السطح الأفقي</div>
+    </div>
+    <div class="eq-part eq-part-dni">
+      <div class="eq-part-symbol">DNI × cos(θz)</div>
+      <div class="eq-part-desc">الإشعاع المباشر<br>مسقطاً على الأفق</div>
+    </div>
+    <div class="eq-part eq-part-dhi">
+      <div class="eq-part-symbol">DHI</div>
+      <div class="eq-part-desc">الإشعاع المنتشر<br>من قبة السماء</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<div class="compare-box">
+  <div class="compare-title">جدول المقارنة بين المكونات الثلاثة</div>
+  <table>
+    <thead>
+      <tr>
+        <th>المعيار</th>
+        <th class="th-ghi">GHI</th>
+        <th class="th-dni">DNI</th>
+        <th class="th-dhi">DHI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>السطح المرجعي</td>
+        <td>أفقي ثابت</td>
+        <td>عمودي على الشمس</td>
+        <td>أفقي ثابت</td>
+      </tr>
+      <tr>
+        <td>مصدر الإشعاع</td>
+        <td>الشمس + السماء</td>
+        <td>قرص الشمس فقط</td>
+        <td>قبة السماء كاملة</td>
+      </tr>
+      <tr>
+        <td>تأثير السحب</td>
+        <td>انخفاض متوسط</td>
+        <td>ينعدم تماماً</td>
+        <td>يرتفع بشكل كبير</td>
+      </tr>
+      <tr>
+        <td>تأثير الغبار</td>
+        <td>انخفاض ملحوظ</td>
+        <td>انخفاض حاد</td>
+        <td>ارتفاع طفيف</td>
+      </tr>
+      <tr>
+        <td>الاستخدام الرئيسي</td>
+        <td>تصميم PV ثابت</td>
+        <td>CSP + Trackers</td>
+        <td>تحليل الغلاف الجوي</td>
+      </tr>
+      <tr>
+        <td>قيمة الرياض (سنوي)</td>
+        <td style="color:#69f0ae;font-family:JetBrains Mono,monospace;font-weight:700">2,216 kWh/m²</td>
+        <td style="color:#ffd740;font-family:JetBrains Mono,monospace;font-weight:700">~2,400 kWh/m²</td>
+        <td style="color:#40c4ff;font-family:JetBrains Mono,monospace;font-weight:700">~700 kWh/m²</td>
+      </tr>
+      <tr>
+        <td>قيمة جدة (سنوي)</td>
+        <td style="color:#69f0ae;font-family:JetBrains Mono,monospace;font-weight:700">~1,950 kWh/m²</td>
+        <td style="color:#ffd740;font-family:JetBrains Mono,monospace;font-weight:700">~1,800 kWh/m²</td>
+        <td style="color:#40c4ff;font-family:JetBrains Mono,monospace;font-weight:700">~850 kWh/m²</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SAUDI CITIES -->
+<div class="saudi-box">
+  <div class="saudi-title">قيم الإشعاع في المدن السعودية الرئيسية (PVGIS-SARAH2)</div>
+  <div class="saudi-grid">
+    <div class="saudi-city">
+      <div class="saudi-city-name">الرياض</div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">GHI</span>
+        <span class="saudi-stat-value v-ghi">2,216 kWh/m²</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">PSH</span>
+        <span class="saudi-stat-value v-ghi">6.1 h/day</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">Kd</span>
+        <span class="saudi-stat-value v-kd">0.28 – 0.39</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">DNI مرتفع</span>
+        <span class="saudi-stat-value v-dni">✅ CSP مناسب</span>
+      </div>
+    </div>
+    <div class="saudi-city">
+      <div class="saudi-city-name">جدة</div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">GHI</span>
+        <span class="saudi-stat-value v-ghi">~1,950 kWh/m²</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">PSH</span>
+        <span class="saudi-stat-value v-ghi">5.5 h/day</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">Kd</span>
+        <span class="saudi-stat-value v-kd">0.38 – 0.52</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">DHI مرتفع</span>
+        <span class="saudi-stat-value v-dhi">رطوبة عالية</span>
+      </div>
+    </div>
+    <div class="saudi-city">
+      <div class="saudi-city-name">أبها</div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">GHI</span>
+        <span class="saudi-stat-value v-ghi">~2,100 kWh/m²</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">PSH</span>
+        <span class="saudi-stat-value v-ghi">5.9 h/day</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">Kd</span>
+        <span class="saudi-stat-value v-kd">0.35 – 0.48</span>
+      </div>
+      <div class="saudi-stat">
+        <span class="saudi-stat-label">ارتفاع 2,200م</span>
+        <span class="saudi-stat-value v-dhi">غيوم صيفية</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  الدورة التدريبية <span>AS-SOL-INTERMEDIATE-102</span> | المدرب <span>فهد رفاعي</span>
+</div>
+
+</body>
+</html>
